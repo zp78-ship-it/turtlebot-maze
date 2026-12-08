@@ -1,0 +1,43 @@
+import FreeCAD as App
+import Part
+import glob
+import os
+
+folder = "/work/kdb/documents/gripper/step_files"
+files = sorted(glob.glob(folder + "/*.STEP"))
+
+for path in files:
+    doc = App.newDocument("Measurement")
+    Part.insert(path, doc.Name)
+    doc.recompute()
+
+    shapes = [
+        obj.Shape for obj in doc.Objects
+        if hasattr(obj, "Shape") and not obj.Shape.isNull()
+    ]
+
+    print("\n====================================")
+    print("FILE:", os.path.basename(path))
+
+    for index, shape in enumerate(shapes, 1):
+        bb = shape.BoundBox
+        print("SHAPE:", index)
+        print("SOLIDS:", len(shape.Solids))
+        print("BOUNDING BOX mm:",
+              round(bb.XLength, 4),
+              round(bb.YLength, 4),
+              round(bb.ZLength, 4))
+        print("VOLUME mm3:", round(shape.Volume, 4))
+        print("AREA mm2:", round(shape.Area, 4))
+
+        cylinders = [
+            face for face in shape.Faces
+            if hasattr(face.Surface, "Radius")
+        ]
+        print("CYLINDRICAL FACES:", len(cylinders))
+        for face in cylinders:
+            print("  radius_mm:", round(face.Surface.Radius, 4))
+
+    App.closeDocument(doc.Name)
+
+print("\nMEASUREMENT COMPLETE")
