@@ -1,0 +1,95 @@
+AR4 SG1 GRIPPER GEOMETRY MEASUREMENTS
+Source: Official Annin AR4-Servo-Gripper-CAD.zip
+Units: mm, mm^2, mm^3
+Method: FreeCAD STEP shape bounding box and topology
+
+AR4_SG1_base.STEP
+X length (mm): 60.0
+Y length (mm): 37.800000000000026
+Z length (mm): 26.399999999999995
+X min (mm): -30.0
+X max (mm): 30.0
+Y min (mm): -20.00000000000002
+Y max (mm): 17.8
+Z min (mm): -3.552713678800501e-15
+Z max (mm): 26.39999999999999
+Volume (mm^3): 19960.740814077486
+Surface area (mm^2): 8861.660366094386
+Solid count: 1
+Shape valid: True
+
+AR4_SG1_carriage.STEP
+X length (mm): 72.00000000000001
+Y length (mm): 43.547320919689994
+Z length (mm): 20.35000000000001
+X min (mm): -36.00000000000001
+X max (mm): 36.00000000000001
+Y min (mm): -22.20000000000031
+Y max (mm): 21.347320919689682
+Z min (mm): -3.8605297595432555e-16
+Z max (mm): 20.35000000000001
+Volume (mm^3): 23628.82242546481
+Surface area (mm^2): 11604.385096640879
+Solid count: 1
+Shape valid: True
+
+AR4_SG1_center_bar.STEP
+X length (mm): 72.0
+Y length (mm): 12.0
+Z length (mm): 8.017896082936945
+X min (mm): -35.99999999999999
+X max (mm): 36.00000000000001
+Y min (mm): -6.000000000000002
+Y max (mm): 5.999999999999999
+Z min (mm): 0.0
+Z max (mm): 8.017896082936945
+Volume (mm^3): 3645.8671229126617
+Surface area (mm^2): 2745.875988367503
+Solid count: 1
+Shape valid: True
+
+AR4_SG1_gear.STEP
+X length (mm): 6.0
+Y length (mm): 21.082
+Z length (mm): 20.95915967512887
+X min (mm): -5.062599999999999
+X max (mm): 0.9374000000000015
+Y min (mm): -10.541000000000002
+Y max (mm): 10.541
+Z min (mm): -10.479579837564435
+Z max (mm): 10.479579837564435
+Volume (mm^3): 1669.0743710619
+Surface area (mm^2): 1349.791876631714
+Solid count: 1
+Shape valid: True
+
+AR4_SG1_jaw1.STEP
+X length (mm): 30.861000000000004
+Y length (mm): 34.300000000000004
+Z length (mm): 31.350000000000005
+X min (mm): -15.4305
+X max (mm): 15.430500000000002
+Y min (mm): -5.975000000000002
+Y max (mm): 28.325
+Z min (mm): -3.1750000000000007
+Z max (mm): 28.175000000000004
+Volume (mm^3): 6547.489727159428
+Surface area (mm^2): 3660.021349617229
+Solid count: 1
+Shape valid: True
+
+AR4_SG1_jaw2.STEP
+X length (mm): 30.861000000000004
+Y length (mm): 31.5
+Z length (mm): 31.350000000000005
+X min (mm): -15.4305
+X max (mm): 15.430500000000002
+Y min (mm): -3.175000000000001
+Y max (mm): 28.325
+Z min (mm): -3.175
+Z max (mm): 28.175000000000004
+Volume (mm^3): 6513.986715893166
+Surface area (mm^2): 3504.7616794376713
+Solid count: 1
+Shape valid: True
+

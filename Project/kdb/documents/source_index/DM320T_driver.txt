@@ -1,0 +1,44 @@
+STEPPER DRIVER SOURCE RECORD - DM320T
+
+TARGET ROBOT: Annin Robotics AR4 MK4
+MANUFACTURER: StepperOnline / Leadshine
+MODEL: DM320T
+SOURCE DOCUMENT: DM320T_user_manual.pdf
+SOURCE TYPE: Manufacturer user manual
+SOURCE URL:
+https://www.stepperonline.co.uk/download/DM320T.pdf
+
+DOCUMENT:
+13 PDF pages
+Relevant specifications: PDF pages 1-2
+Connector specifications: PDF page 3
+Microstep settings: PDF page 7
+Current settings: PDF page 8
+Signal timing: PDF page 9
+
+AR4 MANUAL CROSS-REFERENCE:
+AR4 MK4 User Build Manual, PDF page 49.
+DM320T is specified for axes J4, J5, and J6.
+
+SPECIFICATIONS:
+Supply voltage: 10-30 VDC (PDF pages 1 and 7)
+Suggested supply voltage: 24 VDC (PDF pages 3 and 7)
+Output current: 0.3-2.2 A (PDF pages 1 and 8)
+Microstep settings: 400-12800 steps/rev for 1.8-degree motor (PDF page 7)
+Pulse input frequency: up to 60 kHz (PDF page 1)
+Minimum pulse width: 7.5 microseconds (PDF pages 3 and 9)
+Minimum direction setup: 5 microseconds (PDF page 3)
+Standstill current: 50 percent of selected dynamic current after 0.4 seconds (PDF page 8)
+Reliable working temperature: below 60 degrees C (PDF page 2)
+
+OCR REVIEW NOTES:
+The PDF is image-based; specifications were extracted using OCR.
+The dynamic current table on PDF page 8 contains partially garbled OCR values.
+Individual DIP switch current settings are not approved for ingestion until visually verified.
+The manual's signal timing values should be checked against the original page image before being used as strict controller timing limits.
+
+STATUS:
+Manufacturer manual collected and PDF verified.
+OCR extraction completed.
+Main specifications transcribed.
+Individual DIP switch current table remains pending visual verification.

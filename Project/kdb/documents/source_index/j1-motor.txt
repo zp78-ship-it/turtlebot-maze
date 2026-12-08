@@ -1,0 +1,45 @@
+AR4 MK4 - J1 MOTOR AND GEARBOX SOURCE RECORD
+
+SOURCE
+Manufacturer: StepperOnline
+Model: 17HS15-1684D-EG10-AR4
+Document: 17HS15-1684D-EG10-AR4_Full_Datasheet.pdf.pdf
+Location: kdb/documents/motor_datasheets/
+Document length: 1 page
+Specification reference: PDF page 1
+Manufacturer product page:
+https://www.omc-stepperonline.com/nema-17-stepper-motor-with-high-precision-gearbox-gear-ratio-10-1-magnetic-encoder-1000ppr-4000cpr-17hs15-1684d-eg10-ar4
+
+AR4 MANUAL CROSS-REFERENCE
+The AR4 MK4 manual identifies this assembly as the J1 motor and gearbox.
+Manual reference: AR4 MK4 manual, PDF pages 46-48.
+
+MANUFACTURER SPECIFICATIONS - PDF PAGE 1
+Current per phase: 1.68 A
+Resistance per phase at 25 C: 1.60 ohm +/-10%
+Inductance per phase at 1 kHz: 3.20 mH +/-20%
+Holding torque without gearbox: 0.39 Nm
+Gear ratio: 10:1
+Gearbox efficiency: 96%
+Step angle without gearbox: 1.80 degrees
+Backlash at no load: <=15 arcmin
+Maximum permissible torque: 5 Nm
+Moment permissible torque: 10 Nm
+Encoder: 1000 PPR / 4000 CPR
+Life: 6000 hours
+Ambient temperature: -10 to 50 C
+Insulation class: B
+Maximum axial load: 100 N
+Maximum radial load: 300 N
+
+SOURCE INTERPRETATION RULES
+The 0.39 Nm holding torque is explicitly specified without the gearbox.
+Do not record it as gearbox output torque.
+The datasheet does not specify motor weight.
+Keep manufacturer values and units unchanged.
+Do not infer missing specifications.
+
+STATUS
+J1 manufacturer datasheet collected and text inspected.
+Exact AR4 MK4 assembly model matches the manual's J1 assembly identifier.
+Values above are sourced to PDF page 1.

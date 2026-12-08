@@ -1,0 +1,107 @@
+SOURCE: AR4 kinematic model (standard DH)
+ORGANIZATION: Annin Robotics
+ORIGINAL FILE: AR4 kinematic model (standard DH).xlsm
+ARCHIVE: AR4-kinematic-model-standard-DH.zip
+ARCHIVE DATE: 2024-03-30
+SHEET COUNT: 4
+
+CONTENTS:
+Sheet1: Forward kinematics, inverse kinematics, DH parameters
+Sheet2: Rotation matrix calculations
+Sheet3: Empty
+Sheet4: Empty
+
+DH TABLE:
+Sheet1 cells B13:E18
+
+IMPORTANT:
+The spreadsheet does not visibly identify a specific MK revision
+in the inspected cells. Its applicability to AR4 MK4 is pending
+verification against the MK4 manual and other approved sources.
+
+UNIT STATUS:
+Length units are not explicitly established by the inspected output.
+Do not ingest dimensions as verified millimetres until confirmed.
+
+GROUNDING:
+Retain exact workbook filename, sheet name, cell reference,
+formula, and original value for every extracted parameter.
+
+APPROVAL STATUS:
+OFFICIAL ANNIN SOURCE - MK4 APPLICABILITY PENDING
+
+INSPECTED VALUES - SHEET1
+
+JOINT INPUT RANGES:
+A4: J1 = -170 to +170 degrees
+A5: J2 = -42 to +90 degrees
+A6: J3 = -89 to +52 degrees
+A7: J4 = -165 to +165 degrees
+A8: J5 = -105 to +105 degrees
+A9: J6 = -155 to +155 degrees
+
+DH PARAMETER TABLE:
+B13:E18
+
+J1:
+B13 = 1
+C13 = =RADIANS(-90)
+D13 = 169.77
+E13 = 64.2
+
+J2:
+B14 = 2
+C14 = =RADIANS(0)
+D14 = 0
+E14 = 305
+
+J3:
+B15 = 3
+C15 = =RADIANS(90)
+D15 = 0
+E15 = 0
+
+J4:
+B16 = 4
+C16 = =RADIANS(-90)
+D16 = 222.63
+E16 = 0
+
+J5:
+B17 = 5
+C17 = =RADIANS(90)
+D17 = 0
+E17 = 0
+
+J6:
+B18 = 6
+C18 = =RADIANS(0)
+D18 = 41
+E18 = 0
+
+THETA FORMULAS:
+B13 = C4
+B14 = C5 - RADIANS(90)
+B15 = C6 + RADIANS(180)
+B16 = C7
+B17 = C8
+B18 = C9
+
+CACHED VALUES:
+B13:E18 inspected with data_only=True.
+Cached theta values: 0, -pi/2, pi, 0, pi/2, 0.
+Cached alpha values: -pi/2, 0, pi/2, -pi/2, pi/2, 0.
+
+UNITS:
+Joint inputs are degrees.
+DH angular formulas use radians.
+DH length units are not explicitly identified in the inspected cells.
+Do not label the length values as mm until independently confirmed.
+
+DISCREPANCY REVIEW:
+Joint input ranges require comparison with the MK4 manual.
+Do not silently resolve conflicting limits by choosing one source.
+
+APPROVAL:
+Official Annin workbook collected.
+MK4 applicability and length units pending confirmation.

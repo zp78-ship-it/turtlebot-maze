@@ -1,0 +1,51 @@
+SOURCE: AR4 MK4 User Build Manual
+FILE: manual/ar4-mk4-user-build-manual.pdf
+SOURCE ORGANIZATION: Annin Robotics
+DOCUMENT TYPE: Robot user/build manual
+PAGE COUNT: 377
+VERSION INFORMATION:
+  Version 1.0 - 2024-03-24 - Original issue
+  Version 1.1 - 2024-06-15 - Typos and J3 spindle picture
+  Version 1.2 - 2024-07-22 - BOM screw count and typo
+  Version 1.3 - 2025-02-05 - Modbus option
+  Version 1.4 - 2025-03-19 - HTD J3 belt and pulleys
+  Version 1.5 - 2025-07-21 - Troubleshooting link and typos
+  Version 1.6 - 2025-08-30 - Drive microstep change
+
+APPROVED ROLE:
+Primary source for AR4 assembly, bill of materials,
+documented robot specifications, and servo gripper information.
+
+GROUNDING RULE:
+Every extracted numeric value must retain its PDF page number
+and exact supporting text or table entry.
+
+NOTES:
+PDF metadata title says "PowerPoint Presentation".
+The document's own version log identifies revision 1.6.
+
+ADDITIONAL INSPECTION - PDF PAGES 359, 360, AND 364
+
+PDF PAGE 360 - ROBOT SPECIFICATIONS
+Reach: 24.75 inches (62.9 cm)
+Payload: 4.15 lbs (1.9 kg)
+Repeatability: 0.2 mm
+Robot weight (aluminum): 27 lbs (12.25 kg)
+Maximum power consumption: 8.25 amp (198 watts)
+
+PDF PAGE 364 - JOINT LIMITS
+J1: -170 to +170 degrees
+J2: -42 to +90 degrees
+
+PDF PAGE 359 - MECHANICAL DRAWING
+Printed dimensions:
+517.78, 211.42, 324.00, 222.63, 305, 107.7, 64.20, 36.25
+
+Units for the mechanical drawing dimensions are not explicitly
+identified in the visible drawing.
+
+J1 and J2 limits agree with the DH workbook.
+J3-J6 limits remain pending verification.
+
+SOURCE STATUS:
+Manual visually inspected for diagram-based specifications.

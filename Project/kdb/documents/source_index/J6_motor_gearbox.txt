@@ -1,0 +1,129 @@
+MOTOR / GEARBOX SOURCE RECORD - J6
+
+TARGET ROBOT: Annin Robotics AR4 MK4
+MANUFACTURER: StepperOnline
+SOURCE FILE:
+14HS11-1004D-EGS20-AR4_Full_Datasheet.pdf.pdf
+SOURCE TYPE: Manufacturer drawing / datasheet
+PDF PAGE: 1
+DRAWING NO.: A2821
+DRAWING REVISION: 0
+DRAWING DATE: 2024-03-28
+
+AR4 MANUAL CROSS-REFERENCE:
+AR4 MK4 User Build Manual, pages 46-48.
+J6 assembly identifier: 14HS11-1004D-EGS20-AR4.
+
+SPECIFICATIONS TRANSCRIBED FROM PDF PAGE 1:
+Current per phase: 1.00 A
+Resistance per phase at 25 C: 3.50 ohm +/-10%
+Inductance per phase at 1 kHz: 3.50 mH +/-20%
+Holding torque without gearbox: 0.125 Nm
+Step angle without gearbox: 1.80 degrees
+Gear ratio: 20:1
+Gear efficiency: 94%
+Backlash at no load: <=20 arcmin
+Maximum permissible torque: 8.50 Nm
+Moment permissible torque: 17.00 Nm
+Encoder: 1000 PPR / 4000 CPR
+Ambient temperature: -10 C to 50 C
+Insulation class: B, 130 C
+Temperature rise: maximum 80 C
+
+STATUS:
+PDF collected and text extraction successful.
+Specifications transcribed from manufacturer drawing page 1.
+AR4-specific applicability should be confirmed before model ingestion.
+
+
+ASSEMBLY VERIFICATION AUDIT (2026-12-04)
+
+Manual page 48 assembly identifier matches the collected
+14HS11-1004D-EGS20-AR4 datasheet.
+Manual page 56 instead lists 14HS13-0804D-PG19.
+No equivalence between these identifiers has been established.
+Driver: DM320T.
+Resolution: 800 steps/rev, verified against driver manual page 10.
+
+STATUS:
+Assembly identity: PAGE 48 MATCH.
+Page 56 identifier conflict: OPEN.
+AR4-specific applicability: PENDING CONFIRMATION.
+Final MK4 model approval: PENDING.
+
+
+VISUAL DATASHEET VERIFICATION (2026-12-04)
+Source: 14HS11-1004D-EGS20-AR4_Full_Datasheet.pdf.pdf, page 1.
+Original drawing visually inspected.
+
+Verified specifications:
+- Current/phase: 1.00 A
+- Resistance/phase: 3.50 ohm +/-10%
+- Inductance/phase: 3.50 mH +/-20%
+- Holding torque WITHOUT gearbox: 0.125 Nm
+- Gear ratio: 20:1
+- Efficiency: 94%
+- Step angle without gearbox: 1.80 degrees
+- Backlash at no load: <=20 arcmin
+- Maximum permissible torque: 8.50 Nm
+- Moment permissible torque: 17 Nm
+- Encoder: 1000 PPR (4000 CPR)
+- Dynamic axial load: 100 N maximum
+- Dynamic radial load: 270 N maximum
+
+Drawing title: 14HS11-1004D-EGS20-AR4.
+Manual page 48 assembly identifier: MATCH.
+Manual page 56 identifier: 14HS13-0804D-PG19.
+
+Visual specification verification: COMPLETE.
+Page 56 identifier conflict: STILL OPEN.
+
+
+OFFICIAL MK4 PACKAGE CROSS-CHECK (2026-12-04)
+
+Official Annin Robotics complete AR4 MK3/MK4/MK5 electric package:
+https://anninrobotics.com/product-page/complete-ar4-mk3-mk4-stepper-motor-driver-power-supply-package-factory-direct-from-stepperonline/
+
+Annin explicitly identifies this package as compatible with MK3, MK4,
+and MK5 and lists the following motor for J6:
+14HS11-1004D-EGS20-AR4
+
+Cross-check result: MATCH; page 56 PG19 conflict remains
+
+This package listing is additional revision-specific evidence.
+It does not erase or silently replace conflicting identifiers in
+the build manual or manufacturer drawings.
+
+CURRENT STATUS SUMMARY (2026-12-04)
+MK4 MOTOR IDENTITY: CONFIRMED by Annin package and manual assembly listing. Page 56 PG19 conflict retained as a documented discrepancy. Datasheet numerical applicability remains subject to that conflict.
+
+CURRENT MK4 PACKAGE MOTOR VISUAL VERIFICATION (2026-12-04)
+
+Source:
+14HS11-1004D-EGS20-AR4_Full_Datasheet.pdf.pdf
+Drawing A2821, revision 0, dated 2024-03-28.
+PDF page 1.
+
+Original drawing visually confirms:
+- Model: 14HS11-1004D-EGS20-AR4
+- Current: 1.00 A/phase
+- Resistance: 3.50 ohm +/-10%
+- Inductance: 3.50 mH +/-20%
+- Holding torque with gearbox: 0.125 Nm
+- Step angle: 1.80 degrees
+- Gear ratio: 20:1
+- Gear efficiency: 94%
+- No-load backlash: <=20 arcmin
+- Maximum permissible torque: 8.50 Nm
+- Moment permissible torque: 17.00 Nm
+- Encoder: 1000 PPR / 4000 CPR
+
+The drawing title and model field agree.
+
+MK4 package motor identity: CONFIRMED.
+Datasheet visual specification verification: COMPLETE.
+Manual page 56 PG19 identifier discrepancy: OPEN.
+800 pulses/rev applicability to this package motor: NOT YET CONFIRMED.
+
+The candidate calculation of 44.4444 steps/degree remains
+provisional until the driver setting is confirmed for this motor.

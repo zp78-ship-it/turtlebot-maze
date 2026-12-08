@@ -1,0 +1,173 @@
+MOTOR CALCULATION SOURCE REVIEW
+
+TARGET ROBOT:
+Annin Robotics AR4 MK4
+
+OFFICIAL SOURCE REVIEW:
+Annin Robotics downloads page:
+https://anninrobotics.com/downloads
+
+The current downloads page lists:
+AR4-MK5 motor steps calculation sheet
+
+The listed workbook is explicitly identified as MK5.
+It is not approved as an MK4 source.
+
+STATUS:
+MK4-specific motor calculation workbook not yet located.
+
+RULE:
+Do not copy MK5 motor-step values into the MK4 model.
+Do not infer MK4 motor-step values from firmware or third-party pages.
+Continue searching for an official MK4 calculation workbook or
+an MK4-specific manufacturer/Annin document.
+
+PENDING:
+1. Search historical Annin downloads for an MK4 calculation workbook.
+2. Check whether the MK4 manual contains the required motor and
+   gearbox calculation inputs.
+3. Record exact source, version, and cell/page references if found.
+
+OFFICIAL DOWNLOADS CHECK (2026-12-03):
+The current Annin Robotics downloads page lists:
+- AR4 kinematic calculation sheet (Standard DH Parameters)
+- AR4 kinematic calculation sheet (Modified DH Parameters)
+- AR4-MK5 motor steps calculation sheet
+
+No MK4-specific motor steps calculation workbook is listed.
+Source: https://anninrobotics.com/downloads
+
+MANUAL REVIEW:
+The AR4 MK4 manual troubleshooting section identifies incorrect
+driver microstep settings as a possible cause of incorrect joint
+travel. It recommends checking the driver microstep settings but
+does not provide a complete six-axis MK4 motor-steps calculation
+or a complete set of numeric microstep settings in that section.
+
+CONCLUSION:
+The MK4 motor-steps calculation remains unresolved from the
+currently reviewed permitted documents. Do not substitute MK5
+values or firmware constants.
+
+REMAINING:
+1. Historical Annin download/archive search for an MK4 workbook.
+2. If no permitted MK4 calculation source is found, retain the
+   missing values as unresolved rather than inventing them.
+
+MANUAL MICROSTEP SETTINGS - PDF PAGE 56
+
+Source: AR4 MK4 User Build Manual, PDF page 56.
+Section: DIP SWITCH SETTINGS.
+
+Listed motor microstep settings:
+- J1: 800 microsteps
+- J2: 800 microsteps
+- J3: 800 microsteps
+- J4: 800 microsteps
+- J5: 1600 microsteps
+- J6: 800 microsteps
+
+The same page documents driver DIP switch positions and current settings.
+
+APPLICABILITY REVIEW:
+- J1-J4 motor identifiers correspond to the motor models documented in this project.
+- J5 manual motor: 17LS19-1684E-200G-C1.
+- J6 manual motor: 14HS13-0804D-PG19.
+- Current J5 and J6 motor datasheets identify different models.
+- Therefore J5/J6 microstep applicability remains unverified.
+
+Do not treat these settings as confirmed for replacement motors without
+additional evidence. Record the manual values separately from calculated
+steps per degree.
+
+
+HISTORICAL MOTOR DATASHEET CHECK (2026-12-04)
+
+Searched the local project document inventory for:
+- 23HS22-2804D-HG50
+- 17LS19-1684E-200G-C1
+- 14HS13-0804D-PG19
+
+No matching historical datasheets were found.
+An exact-model online search did not surface matching datasheets.
+
+STATUS:
+J2, J5, and J6 manual-to-current-datasheet model differences remain
+unresolved. Do not assume model equivalence or transfer specifications
+without manufacturer or Annin confirmation.
+
+
+CORRECTED CANDIDATE MOTOR MOTION CALCULATIONS (2026-12-04)
+
+UNIT INTERPRETATION:
+DM332T and DM320T manuals specify driver resolution in steps/pulses
+per motor revolution for a 1.8-degree motor.
+A 1.8-degree motor has 200 full steps per revolution.
+The AR4 manual page 56 lists 800 or 1600 microstep settings.
+These are treated as driver pulses per motor revolution for
+the following candidate calculations.
+
+ROTARY FORMULA:
+steps/degree = (driver pulses/rev * gear ratio) / 360.
+
+J1:
+800 pulses/rev; gear ratio 10:1.
+Candidate = 22.2222 steps/degree.
+
+J2:
+800 pulses/rev; gear ratio 50:1.
+Candidate = 111.1111 steps/degree.
+Status: provisional; manual/datasheet motor identifier mismatch.
+
+J3:
+800 pulses/rev; gear ratio 50:1.
+Candidate = 111.1111 steps/degree.
+
+J4:
+800 pulses/rev; gear ratio 16:1.
+Candidate = 35.5556 steps/degree.
+Status: provisional; datasheet model discrepancy unresolved.
+
+J5:
+1600 pulses/rev; linear lead = 8 mm/rev.
+Candidate = 200 steps/mm.
+Cross-check: 8 mm / 200 full steps = 0.04 mm/full step.
+Status: provisional; manual/datasheet actuator model mismatch.
+
+J6:
+800 pulses/rev; gear ratio 20:1.
+Candidate = 44.4444 steps/degree.
+Status: provisional; manual/datasheet motor identifier mismatch.
+
+IMPORTANT:
+These are candidate calculations based on interpreting the manual's
+microstep settings as driver pulses per revolution. Confirm the
+driver DIP-switch resolution against the manufacturer's tables and
+the AR4 manual before approving controller configuration values.
+Preserve all motor identity discrepancies. Do not promote provisional
+values into the authoritative robot model without source verification.
+
+DRIVER RESOLUTION VERIFICATION (2026-12-04)
+
+Both manufacturer driver manuals were checked.
+
+DM332T:
+PDF page 10, printed page 8, section 7.1.
+800 steps/rev: SW4 OFF, SW5 ON, SW6 ON.
+1600 steps/rev: SW4 ON, SW5 OFF, SW6 ON.
+
+DM320T:
+PDF page 10, printed page 8, section 7.1.
+800 steps/rev: SW4 OFF, SW5 ON, SW6 ON.
+1600 steps/rev: SW4 ON, SW5 OFF, SW6 ON.
+
+Both tables define resolution as steps/rev for a 1.8-degree motor.
+This verifies the pulse-count interpretation used in the candidate
+calculations above. The AR4 manual page 56 specifies the corresponding
+800 and 1600 settings for its joints.
+
+VERIFICATION STATUS:
+Driver resolution interpretation: VERIFIED.
+Candidate arithmetic: VERIFIED.
+Motor identity discrepancies: STILL OPEN.
+Final controller configuration approval: PENDING.

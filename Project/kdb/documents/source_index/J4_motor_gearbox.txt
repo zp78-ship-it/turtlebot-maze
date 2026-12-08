@@ -1,0 +1,122 @@
+MOTOR / GEARBOX SOURCE RECORD - J4
+
+TARGET ROBOT: Annin Robotics AR4 MK4
+MANUFACTURER: StepperOnline
+SOURCE FILE:
+11HS20-0674D-EGS16-AR4_Full_Datasheet.pdf.pdf
+SOURCE TYPE: Manufacturer drawing / datasheet
+PDF PAGE: 1
+DRAWING NO.: A2222
+DRAWING REVISION: 1
+DRAWING DATE: 2026-06-30
+
+AR4 MANUAL CROSS-REFERENCE:
+AR4 MK4 User Build Manual, pages 46-48.
+J4 assembly identifier: 11HS20-0674D-EGS16-AR4.
+
+SPECIFICATIONS TRANSCRIBED FROM PDF PAGE 1:
+Current per phase: 0.70 A
+Resistance per phase at 25 C: 12.00 ohm +/-10%
+Inductance per phase at 1 kHz: 7.50 mH +/-20%
+Holding torque without gearbox: 0.14 Nm
+Step angle without gearbox: 1.80 degrees
+Gear ratio: 16:1
+Gear efficiency: 94%
+Backlash at no load: <=20 arcmin
+Maximum permissible torque: 4.00 Nm
+Moment permissible torque: 8.00 Nm
+Encoder: 1000 PPR / 4000 CPR
+Ambient temperature: -10 C to 50 C
+Insulation class: B, 130 C
+Temperature rise: maximum 80 C
+
+IMPORTANT SOURCE DISCREPANCY:
+The drawing header identifies model 11HS20-0674D-EGS16-AR4.
+The specification table and drawing title identify motor
+11HS12-0704D-EGS16-AR4.
+Do not silently treat these identifiers as equivalent.
+J4 motor identity and applicability require confirmation from Annin.
+
+STATUS:
+PDF collected and text extraction successful.
+Specifications transcribed, but J4 identity discrepancy is unresolved.
+Do not approve disputed motor identity for model ingestion.
+
+
+ASSEMBLY VERIFICATION AUDIT (2026-12-04)
+
+Manual page 47 assembly identifier matches the drawing header.
+The datasheet specification table and drawing title identify a
+different motor model: 11HS12-0704D-EGS16.
+Manual page 56 lists 11HS20-0674D-EGS16.
+The drawing header/table conflict remains unresolved.
+Driver: DM320T.
+Resolution: 800 steps/rev, verified against driver manual page 10.
+
+STATUS:
+Manual assembly identifier: MATCHES DRAWING HEADER.
+Datasheet internal model conflict: OPEN.
+Final MK4 motor identity approval: PENDING.
+
+
+VISUAL DATASHEET VERIFICATION (2026-12-04)
+Source: 11HS20-0674D-EGS16-AR4_Full_Datasheet.pdf.pdf, page 1.
+Original drawing visually inspected.
+
+The drawing contains two different motor identifiers:
+- Main drawing title: 11HS20-0674D-EGS16-AR4
+- Motor identification label: 11HS12-0704D-EGS16-AR4
+
+Visually verified specification table:
+- Current/phase: 0.70 A
+- Resistance/phase: 12.00 ohm +/-10%
+- Inductance/phase: 7.50 mH +/-20%
+- Holding torque without gearbox: 0.14 Nm
+- Gear ratio: 16:1
+- Efficiency: 94%
+- Backlash at no load: <=20 arcmin
+- Maximum permissible torque: 4 Nm
+- Moment permissible torque: 8 Nm
+- Encoder: 1000 PPR (4000 CPR)
+
+Visual specification verification: COMPLETE.
+Motor identity discrepancy: CONFIRMED, NOT RESOLVED.
+Do not approve the J4 motor identity for authoritative model ingestion.
+
+
+OFFICIAL MK4 PACKAGE CROSS-CHECK (2026-12-04)
+
+Official Annin Robotics complete AR4 MK3/MK4/MK5 electric package:
+https://anninrobotics.com/product-page/complete-ar4-mk3-mk4-stepper-motor-driver-power-supply-package-factory-direct-from-stepperonline/
+
+Annin explicitly identifies this package as compatible with MK3, MK4,
+and MK5 and lists the following motor for J4:
+11HS20-0674D-EGS16-AR4
+
+Cross-check result: PACKAGE MATCH; datasheet internal label discrepancy remains
+
+This package listing is additional revision-specific evidence.
+It does not erase or silently replace conflicting identifiers in
+the build manual or manufacturer drawings.
+
+J4 IDENTITY DECISION (2026-12-04)
+
+The official Annin MK4 electric-package listing identifies:
+11HS20-0674D-EGS16-AR4
+
+The official AR4 MK4 build-manual assembly listing independently
+identifies the same model (PDF page 47).
+
+Therefore:
+- MK4 J4 motor selection: CONFIRMED.
+- Datasheet drawing identity: INTERNAL DISCREPANCY OPEN.
+- Datasheet numerical specifications: retain as provisional until
+  StepperOnline/manufacturer confirms the drawing's conflicting
+  internal motor label.
+
+The package and manual confirm the intended J4 motor, but do not
+prove that every specification on the conflicting datasheet belongs
+to that exact motor.
+
+CURRENT STATUS SUMMARY (2026-12-04)
+MK4 MOTOR IDENTITY: CONFIRMED by Annin package and manual assembly listing. Datasheet internal drawing-label discrepancy remains OPEN; numerical specifications remain PROVISIONAL.

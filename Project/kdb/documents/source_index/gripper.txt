@@ -1,0 +1,117 @@
+AR4 SERVO GRIPPER SOURCE RECORD
+
+TARGET:
+Annin Robotics AR4 servo gripper, SG1.
+
+OFFICIAL SOURCE:
+Annin Robotics downloads repository.
+Archive: AR4-Servo-Gripper-CAD.zip
+Local file: documents/gripper/AR4-Servo-Gripper-CAD.zip
+
+Official download:
+https://raw.githubusercontent.com/Annin-Robotics/downloads/main/2025/07/AR4-Servo-Gripper-CAD.zip
+
+SOURCE TYPE:
+Official Annin gripper CAD files.
+Used only for the gripper geometry measurement exception
+permitted by the project requirements.
+
+EXTRACTED STEP COMPONENTS:
+1. AR4_SG1_base.STEP
+2. AR4_SG1_carriage.STEP
+3. AR4_SG1_center_bar.STEP
+4. AR4_SG1_gear.STEP
+5. AR4_SG1_jaw1.STEP
+6. AR4_SG1_jaw2.STEP
+
+LOCAL DIRECTORY:
+kdb/documents/gripper/step_files/
+
+UNITS:
+All six inspected STEP files declare SI millimetres:
+SI_UNIT(.MILLI., .METRE.)
+
+MEASUREMENT STATUS:
+STEP files collected and units verified.
+Geometric measurements completed using FreeCAD 1.1.3.
+Values below are measured directly from the six official STEP files.
+
+MEASUREMENT REQUIREMENT:
+Each measured dimension must record:
+- Component filename
+- Measurement name
+- Measured value
+- Unit (mm)
+- Measurement method or geometric reference
+- Source archive and component file
+
+SCOPE RESTRICTION:
+These files may be used to measure the servo gripper.
+They are not approved as sources for AR4 arm-link dimensions.
+
+STATUS:
+Official archive downloaded.
+Six STEP components extracted.
+Millimetre units verified.
+All six STEP components successfully measured in FreeCAD 1.1.3.
+
+
+FREECAD GEOMETRY MEASUREMENTS
+=============================
+
+Method: Imported each STEP using Part.insert, recomputed the document,
+and measured the solid's bounding box, volume, surface area, and
+cylindrical face count. Each component contained one solid.
+FreeCAD version: 1.1.3.
+Units: mm, mm^3, mm^2.
+
+1. AR4_SG1_base.STEP
+   Bounding box: 60.000 x 37.800 x 26.400 mm
+   Volume: 19960.7408 mm^3
+   Surface area: 8861.6604 mm^2
+   Cylindrical faces: 36
+
+2. AR4_SG1_carriage.STEP
+   Bounding box: 72.000 x 43.5473 x 20.350 mm
+   Volume: 23628.8224 mm^3
+   Surface area: 11604.3851 mm^2
+   Cylindrical faces: 42
+
+3. AR4_SG1_center_bar.STEP
+   Bounding box: 72.000 x 12.000 x 8.0179 mm
+   Volume: 3645.8671 mm^3
+   Surface area: 2745.8760 mm^2
+   Cylindrical faces: 9
+
+4. AR4_SG1_gear.STEP
+   Bounding box: 6.000 x 21.082 x 20.9592 mm
+   Volume: 1669.0744 mm^3
+   Surface area: 1349.7919 mm^2
+   Cylindrical faces: 123
+
+5. AR4_SG1_jaw1.STEP
+   Bounding box: 30.861 x 34.300 x 31.350 mm
+   Volume: 6547.4897 mm^3
+   Surface area: 3660.0213 mm^2
+   Cylindrical faces: 24
+
+6. AR4_SG1_jaw2.STEP
+   Bounding box: 30.861 x 31.500 x 31.350 mm
+   Volume: 6513.9867 mm^3
+   Surface area: 3504.7617 mm^2
+   Cylindrical faces: 24
+
+Limitations:
+- Bounding-box dimensions are overall extents, not necessarily functional
+  design dimensions.
+- Cylindrical face counts are not through-hole counts.
+- No material properties or tolerances are inferred.
+
+Reproducibility:
+Measurement macro: measure_gripper.FCMacro
+Official STEP source files are in documents/gripper/step_files/.
+
+Updated status:
+All six official STEP components imported and geometrically measured.
+Millimetre units verified. Gripper measurements recorded.
+Arm-link dimensions remain outside this source's permitted scope.

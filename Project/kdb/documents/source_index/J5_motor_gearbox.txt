@@ -1,0 +1,157 @@
+MOTOR / LINEAR ACTUATOR SOURCE RECORD - J5
+
+TARGET ROBOT: Annin Robotics AR4 MK4
+MANUFACTURER: StepperOnline
+
+APPROVED MK4/5 PACKAGE MODEL:
+17E19S1684MB4-200RS-AR4
+
+SOURCE FILE:
+17E19S1684MB4-200RS-AR4_Full_Datasheet.pdf.pdf
+
+SOURCE TYPE: Manufacturer drawing / datasheet
+PDF PAGE: 1
+DRAWING REVISION RECORD DATE: 2024-08-27
+
+AR4 MANUAL CROSS-REFERENCE:
+AR4 MK4 User Build Manual, pages 46-48.
+The manual lists J5 as 17LS19-1684E-200G-AR4.
+The MK4/5 package identifies 17E19S1684MB4-200RS-AR4.
+The package model is used as the current MK4/5 J5 source.
+Retain the manual identifier discrepancy for traceability.
+
+SPECIFICATIONS TRANSCRIBED FROM CURRENT PDF PAGE 1:
+Current per phase: 1.68 A
+Resistance per phase at 25 C: 1.65 ohm +/-10%
+Inductance per phase at 1 kHz: 2.80 mH +/-20%
+Holding torque: 0.44 Nm
+Step angle: 1.80 degrees
+Step accuracy, non-accumulative: +/-5%
+Lead: 8 mm
+Linear travel per step: 0.04 mm
+Encoder resolution: 1000 PPR
+Ambient temperature: -10 C to 50 C
+Insulation class: B, 130 C
+Temperature rise: maximum 80 C
+Ambient humidity: maximum 85%
+
+MECHANICAL NOTES:
+Manufacturer identifies this component as a linear actuator.
+Drawing dimensions are in millimeters.
+Drawing shows a Tr8X8 screw.
+Do not model J5 as an ordinary rotary geared joint.
+
+HISTORICAL / ALTERNATE FILE:
+17LS19-1684E-200G-AR4_Full_Datasheet.pdf.pdf
+Retained for traceability; not the selected MK4/5 package model.
+
+STATUS:
+Current MK4/5 package model collected.
+PDF text extraction successful.
+Specifications transcribed from manufacturer drawing.
+Linear actuator modeling still required.
+
+
+ASSEMBLY VERIFICATION AUDIT (2026-12-04)
+
+Manual page 48 lists 17LS19-1684E-200G-AR4.
+Manual page 56 lists 17LS19-1684E-200G-C1.
+The collected current MK4/5 package datasheet is
+17E19S1684MB4-200RS-AR4.
+These identifiers are not identical. No source evidence currently
+establishes that they are interchangeable.
+The collected package datasheet describes a linear actuator with
+an 8 mm lead.
+Driver: DM320T.
+Resolution: 1600 steps/rev, verified against driver manual page 10.
+
+STATUS:
+Manual-to-package model relationship: UNRESOLVED.
+Linear actuator specification source: COLLECTED.
+Final MK4 model approval: PENDING.
+
+
+VISUAL DATASHEET COMPARISON (2026-12-04)
+
+Both original drawings visually inspected.
+
+LEGACY MODEL:
+17LS19-1684E-200G-AR4
+Drawing A0939, dated 2023-12-29.
+- Current/phase: 1.68 A
+- Resistance/phase: 1.65 ohm +/-10%
+- Inductance/phase: 2.80 mH +/-20%
+- Holding torque: 0.44 Nm
+- Lead: 8 mm
+- Linear travel/step: 0.04 mm
+
+NEWER PACKAGE MODEL:
+17E19S1684MB4-200RS-AR4
+Drawing A3636, dated 2024-08-27.
+- Current/phase: 1.68 A
+- Resistance/phase: 1.65 ohm +/-10%
+- Inductance/phase: 2.80 mH +/-20%
+- Holding torque: 0.44 Nm
+- Lead: 8 mm
+- Linear travel/step: 0.04 mm
+
+Both drawings identify a LINEAR ACTUATOR.
+The matching listed specifications do not prove model
+interchangeability or MK4 applicability.
+
+Manual page 48 lists 17LS19-1684E-200G-AR4.
+Manual page 56 lists 17LS19-1684E-200G-C1.
+
+STATUS:
+Both datasheets visually inspected.
+Manual-to-newer-package model relationship: UNRESOLVED.
+Final MK4 model approval: PENDING.
+
+
+OFFICIAL MK4 PACKAGE CROSS-CHECK (2026-12-04)
+
+Official Annin Robotics complete AR4 MK3/MK4/MK5 electric package:
+https://anninrobotics.com/product-page/complete-ar4-mk3-mk4-stepper-motor-driver-power-supply-package-factory-direct-from-stepperonline/
+
+Annin explicitly identifies this package as compatible with MK3, MK4,
+and MK5 and lists the following motor for J5:
+17E19S1684MB4-200RS-AR4
+
+Cross-check result: MK4 PACKAGE MODEL CONFIRMED; older manual identifier retained as historical
+
+This package listing is additional revision-specific evidence.
+It does not erase or silently replace conflicting identifiers in
+the build manual or manufacturer drawings.
+
+CURRENT STATUS SUMMARY (2026-12-04)
+MK4 PACKAGE MOTOR: CONFIRMED as 17E19S1684MB4-200RS-AR4. Older manual-listed 17LS19 model retained as historical evidence. Do not assume interchangeability; numeric applicability requires confirmation.
+
+CURRENT MK4 PACKAGE ACTUATOR VISUAL VERIFICATION (2026-12-04)
+
+Source:
+17E19S1684MB4-200RS-AR4_Full_Datasheet.pdf.pdf
+Drawing A3636, revision 0, dated 2024-08-27.
+PDF page 1.
+
+Original drawing visually confirms:
+- Model: 17E19S1684MB4-200RS-AR4
+- Step angle: 1.80 degrees
+- Lead: 8 mm
+- Linear travel per full step: 0.04 mm
+- Current: 1.68 A/phase
+- Resistance: 1.65 ohm +/-10%
+- Inductance: 2.80 mH +/-20%
+- Holding torque: 0.44 Nm
+
+CALCULATION:
+Full steps/mm = 1 / 0.04 = 25.
+Driver pulses/mm candidate = 1600 / 8 = 200.
+The 1600 pulses/revolution setting comes from the AR4 manual
+page 56 and driver resolution tables. Its applicability to this
+newer package actuator still requires confirmation.
+
+RESULT:
+Current MK4 package actuator mechanical specifications:
+VISUALLY VERIFIED.
+200 pulses/mm: CANDIDATE, pending confirmation of driver setting
+applicability to this exact package actuator.

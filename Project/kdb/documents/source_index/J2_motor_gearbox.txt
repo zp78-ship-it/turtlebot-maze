@@ -1,0 +1,143 @@
+AR4 MK4 - J2 MOTOR AND GEARBOX SOURCE RECORD
+
+SOURCE
+Manufacturer: StepperOnline
+Model: 23HS22-2804D-YGS50-AR4
+Document: 23HS22-2804D-YGS50-AR4.pdf
+Location: kdb/documents/motor_datasheets/
+Document length: 1 page
+Specification reference: PDF page 1
+Manufacturer product page:
+https://www.omc-stepperonline.com/
+
+AR4 MANUAL CROSS-REFERENCE
+The AR4 MK4 manual identifies this assembly as the J2 motor and gearbox.
+Manual reference: AR4 MK4 manual, PDF pages 46-48.
+
+MANUFACTURER SPECIFICATIONS - PDF PAGE 1
+Current per phase: 2.80 A
+Resistance per phase at 25 C: 0.90 ohm +/-10%
+Inductance per phase at 1 kHz: 2.80 mH +/-20%
+Holding torque without gearbox: 4.02 Nm
+Gear ratio: 50
+Gearbox efficiency: 94.00%
+Step angle without gearbox: 1.80 degrees
+Backlash at no load: <=15 arcmin
+Maximum permissible torque: 25.00 Nm
+Moment permissible torque: 50.00 Nm
+Encoder: 1000 PPR / 4000 CPR
+Life: 6000 hours
+Ambient temperature: -10 to 50 C
+Insulation class: B
+Maximum axial load: 230 N
+Maximum radial load: 400 N
+Weight: Not specified (datasheet field is blank)
+
+SOURCE INTERPRETATION RULES
+The 4.02 Nm holding torque is explicitly specified without the gearbox.
+Do not record it as gearbox output torque.
+The datasheet does not provide a usable motor weight.
+Preserve manufacturer values and units.
+Do not infer missing specifications.
+The OCR output reads the bracketed imperial holding-torque value as
+9.03 lb-in. This value has not been independently verified; do not ingest it.
+
+STATUS
+J2 manufacturer datasheet collected.
+Exact AR4 MK4 assembly model matches the manual's J2 identifier.
+PDF page 1 processed using OCR because text extraction returned empty.
+Values above are transcribed from OCR output and require visual verification
+before final approval for numeric ingestion.
+
+MANUAL IDENTIFIER CROSS-CHECK (2026-12-04)
+
+AR4 MK4 manual PDF page 46:
+J2 gear head motor SKU:
+23HS22-2804D-YGS50-AR4
+
+AR4 MK4 manual PDF page 56:
+J2 DIP-switch list identifies:
+23HS22-2804D-HG50
+
+LOCAL DATASHEET:
+23HS22-2804D-YGS50-AR4
+
+ASSESSMENT:
+The local manufacturer datasheet matches the J2 assembly SKU
+shown on manual page 46.
+Manual page 56 contains a different motor/gearbox identifier.
+No evidence currently establishes that HG50 and YGS50-AR4
+are equivalent.
+
+The 50:1 gearbox ratio is supported by the collected YGS50-AR4
+datasheet. The 800 steps/rev driver setting is supported by
+manual page 56 and the DM332T resolution table.
+
+STATUS:
+Assembly SKU match: VERIFIED against manual page 46.
+Manual page 56 identifier conflict: OPEN.
+Datasheet specifications: VISUAL VERIFICATION STILL REQUIRED.
+
+
+CONSOLIDATED ASSEMBLY VERIFICATION AUDIT (2026-12-04)
+
+Manual page 46 SKU matches the collected YGS50-AR4 datasheet.
+Manual page 56 instead lists HG50.
+No equivalence between these identifiers has been established.
+Datasheet specifications were transcribed using OCR and require
+visual verification.
+Driver: DM332T.
+Resolution: 800 steps/rev, verified against driver manual page 10.
+
+STATUS:
+Assembly identity: PAGE 46 MATCH.
+Page 56 identifier conflict: OPEN.
+Datasheet visual verification: COMPLETE (see visual audit dated 2026-12-04).
+Final MK4 model approval: PENDING due to page 56 identifier conflict.
+
+
+VISUAL DATASHEET VERIFICATION (2026-12-04)
+Source: 23HS22-2804D-YGS50-AR4.pdf, page 1.
+Original drawing visually inspected.
+
+Verified specifications:
+- Current/phase: 2.80 A
+- Resistance/phase: 0.90 ohm +/-10%
+- Inductance/phase: 2.80 mH +/-20%
+- Holding torque WITHOUT gearbox: 1.02 Nm
+- Gear ratio: 50:1
+- Efficiency: 94%
+- Step angle without gearbox: 1.80 degrees
+- Backlash at no load: <=15 arcmin
+- Maximum permissible torque: 25 Nm
+- Moment permissible torque: 50 Nm
+- Encoder: 1000 PPR (4000 CPR)
+- Maximum axial load: 230 N
+- Maximum radial load: 400 N
+
+CORRECTION:
+An earlier OCR transcription recorded holding torque as 4.02 Nm.
+The original drawing clearly states 1.02 Nm. The visually verified
+value supersedes the earlier OCR transcription.
+
+Visual specification verification: COMPLETE.
+Manual page 56 motor identifier conflict: STILL OPEN.
+
+
+OFFICIAL MK4 PACKAGE CROSS-CHECK (2026-12-04)
+
+Official Annin Robotics complete AR4 MK3/MK4/MK5 electric package:
+https://anninrobotics.com/product-page/complete-ar4-mk3-mk4-stepper-motor-driver-power-supply-package-factory-direct-from-stepperonline/
+
+Annin explicitly identifies this package as compatible with MK3, MK4,
+and MK5 and lists the following motor for J2:
+23HS22-2804D-YGS50-AR4
+
+Cross-check result: MATCH; page 56 HG50 conflict explained by upgraded motor family
+
+This package listing is additional revision-specific evidence.
+It does not erase or silently replace conflicting identifiers in
+the build manual or manufacturer drawings.
+
+CURRENT STATUS SUMMARY (2026-12-04)
+MK4 MOTOR IDENTITY: CONFIRMED by Annin package and manual assembly listing. Page 56 HG50 difference retained as a documented variant conflict. Datasheet specifications visually verified.

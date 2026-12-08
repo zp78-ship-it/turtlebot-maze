@@ -1,0 +1,48 @@
+STEPPER DRIVER SOURCE RECORD - DM332T
+
+TARGET ROBOT: Annin Robotics AR4 MK4
+MANUFACTURER: StepperOnline / Leadshine
+MODEL: DM332T
+SOURCE DOCUMENT: DM332T_user_manual.pdf
+SOURCE TYPE: Manufacturer user manual
+SOURCE URL:
+https://www.omc-stepperonline.com/download/DM332T_user_manual.pdf
+
+DOCUMENT:
+13 PDF pages
+Relevant specifications: PDF pages 1-2
+Connector specifications: PDF page 3
+Microstep settings: PDF page 7
+Current settings: PDF page 8
+Signal timing: PDF page 10
+
+AR4 MANUAL CROSS-REFERENCE:
+AR4 MK4 User Build Manual, PDF page 49.
+DM332T is specified for axes J1, J2, and J3.
+
+SPECIFICATIONS:
+Supply voltage: 10-30 VDC (PDF page 1)
+Typical supply voltage: 24 VDC (PDF page 1)
+Output current table: 1.0-3.2 A peak (PDF page 1)
+Microstep settings: 400-12800 steps/rev for 1.8-degree motor (PDF page 7)
+Pulse input frequency: 0-60 kHz (PDF page 1)
+Minimum pulse width: 7.5 microseconds (PDF pages 1 and 10)
+Minimum direction setup: 7.5 microseconds (PDF pages 1 and 10)
+Operating temperature: 0-50 degrees C (PDF page 2)
+Standstill current: 50 percent of selected dynamic current after 0.4 seconds (PDF page 8)
+Suggested supply voltage: 24 VDC (PDF pages 3 and 7)
+
+SOURCE DISCREPANCIES:
+1. PDF page 1 introduction says output current up to 2.2 A.
+   The electrical specification table and DIP settings show up to 3.2 A.
+   Preserve both statements; do not silently choose one.
+2. PDF page 3 connector description states minimum pulse width 2.5 microseconds
+   and direction setup time 5 microseconds.
+   PDF pages 1 and 10 state 7.5 microseconds.
+   Preserve the conflicting values and page references.
+
+STATUS:
+Manufacturer manual collected and PDF verified.
+Text extraction completed.
+Specifications transcribed with conflicting statements retained.
+No AR4-specific DIP switch setting inferred from this manual.

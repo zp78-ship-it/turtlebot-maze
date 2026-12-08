@@ -1,0 +1,104 @@
+AR4 MK4 - J3 MOTOR AND GEARBOX SOURCE RECORD
+
+SOURCE
+Manufacturer: StepperOnline
+Model: 17HS15-1684D-EG50-AR4
+Document: 17HS15-1684D-EG50-AR4.pdf
+Location: kdb/documents/motor_datasheets/
+Document length: 1 page
+Specification reference: PDF page 1
+
+AR4 MANUAL CROSS-REFERENCE
+The AR4 MK4 manual identifies this assembly as the J3 motor and gearbox.
+Manual reference: AR4 MK4 manual, PDF pages 46-48.
+
+MANUFACTURER SPECIFICATIONS - PDF PAGE 1
+Current per phase: 1.68 A
+Resistance per phase at 25 C: 1.60 ohm +/-10%
+Inductance per phase at 1 kHz: 3.20 mH +/-20%
+Holding torque without gearbox: 0.39 Nm
+Gear ratio: 50
+Gearbox efficiency: 94.00%
+Step angle without gearbox: 1.80 degrees
+Backlash at no load: <=20 arcmin
+Maximum permissible torque: 10.00 Nm
+Moment permissible torque: 20.00 Nm
+Encoder: 1000 PPR / 4000 CPR
+Life: 6000 hours
+Ambient temperature: -10 to 50 C
+Maximum axial force: 100 N
+Maximum radial load: 300 N
+Weight: Not specified (datasheet field appears blank)
+Insulation class: Not legible in OCR output
+
+SOURCE INTERPRETATION RULES
+The 0.39 Nm holding torque is explicitly specified without the gearbox.
+Do not record it as gearbox output torque.
+Preserve manufacturer values and units.
+Do not infer missing specifications.
+
+STATUS
+J3 manufacturer datasheet collected.
+Exact assembly model matches the manual's J3 identifier.
+PDF page 1 processed using OCR because text extraction returned empty.
+Values are transcribed from OCR and require visual verification
+before final approval for numeric ingestion.
+
+
+ASSEMBLY VERIFICATION AUDIT (2026-12-04)
+
+Manual page 47 assembly identifier matches the collected EG50-AR4
+datasheet model.
+Manual page 56 lists the same motor identifier without the AR4 suffix.
+Datasheet specifications were transcribed using OCR and require
+visual verification.
+Driver: DM332T.
+Resolution: 800 steps/rev, verified against driver manual page 10.
+
+STATUS:
+Assembly identity: MATCH.
+Datasheet visual verification: COMPLETE (see visual audit dated 2026-12-04).
+Identity discrepancy: NONE CURRENTLY IDENTIFIED.
+Final MK4 model approval: PENDING; identity applicability still requires review.
+
+
+VISUAL DATASHEET VERIFICATION (2026-12-04)
+Source: 17HS15-1684D-EG50-AR4.pdf, page 1.
+Original drawing visually inspected.
+
+Verified specifications:
+- Current/phase: 1.68 A
+- Resistance/phase: 1.60 ohm +/-10%
+- Inductance/phase: 3.20 mH +/-20%
+- Holding torque WITHOUT gearbox: 0.39 Nm
+- Gear ratio: 50:1
+- Efficiency: 94%
+- Step angle without gearbox: 1.80 degrees
+- Backlash at no load: <=20 arcmin
+- Maximum permissible torque: 10 Nm
+- Moment permissible torque: 20 Nm
+- Encoder: 1000 PPR (4000 CPR)
+- Maximum axial force: 100 N
+- Maximum radial load: 300 N
+
+Visual specification verification: COMPLETE.
+Manual page 56 identifier omits the AR4 suffix.
+
+
+OFFICIAL MK4 PACKAGE CROSS-CHECK (2026-12-04)
+
+Official Annin Robotics complete AR4 MK3/MK4/MK5 electric package:
+https://anninrobotics.com/product-page/complete-ar4-mk3-mk4-stepper-motor-driver-power-supply-package-factory-direct-from-stepperonline/
+
+Annin explicitly identifies this package as compatible with MK3, MK4,
+and MK5 and lists the following motor for J3:
+17HS15-1684D-EG50-AR4
+
+Cross-check result: MATCH
+
+This package listing is additional revision-specific evidence.
+It does not erase or silently replace conflicting identifiers in
+the build manual or manufacturer drawings.
+
+CURRENT STATUS SUMMARY (2026-12-04)
+MK4 MOTOR IDENTITY: CONFIRMED by Annin package and manual assembly listing. Page 56 suffix omission documented. Datasheet specifications visually verified.

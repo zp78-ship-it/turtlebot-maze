@@ -1,0 +1,123 @@
+AR4 MK4 MATERIAL SOURCE REVIEW
+
+TARGET ROBOT:
+Annin Robotics AR4 MK4
+
+PRIMARY SOURCE:
+AR4 MK4 Robot Build Manual
+File: manual/ar4-mk4-user-build-manual.pdf
+
+MATERIALS IDENTIFIED IN THE MANUAL:
+
+1. ALUMINUM
+Use:
+- Main structural components
+- J4 tube
+- Aluminum parts kit construction
+
+Source:
+Manual overview and Chapter 1 structural components/BOM.
+
+Specification status:
+The manual does not identify an aluminum alloy or temper.
+Do not assume 6061-T6, 6063, or another grade.
+
+2. PETG
+Use:
+- Recommended material for printed covers and spacers.
+
+Source:
+Manual overview, 3D printed covers and spacers section.
+
+Specification status:
+No manufacturer, filament product, grade, or mechanical-property datasheet identified.
+
+3. PLA
+Use:
+- Alternative material for printed covers and spacers.
+
+Source:
+Manual overview, 3D printed covers and spacers section.
+
+Specification status:
+No manufacturer or grade identified.
+Manual describes PLA as brittle and difficult to drill and tap.
+
+4. ABS
+Use:
+- Material used for the author's 3D-printed robot components.
+
+Source:
+Manual overview, 3D printing the entire robot section.
+
+Specification status:
+No manufacturer or grade identified.
+
+5. CARBON-FIBER-REINFORCED FILAMENT
+Use:
+- Reported by other builders as an alternative printing material.
+
+Source:
+Manual overview, 3D printing the entire robot section.
+
+Specification status:
+Polymer base, fiber content, manufacturer, and grade are unspecified.
+Not approved as a defined material input.
+
+6. BRASS
+Use:
+- J2 arm bushings.
+
+Source:
+Manual Chapter 1, hardware components/BOM.
+
+Specification status:
+Brass alloy and manufacturer are unspecified.
+
+7. PHENOLIC
+Use:
+- Optional 60T XL pulley material.
+
+Source:
+Manual Chapter 1, hardware components/BOM.
+
+Specification status:
+Phenolic grade and manufacturer are unspecified.
+
+8. ALUMINUM TUBING
+Use:
+- J4 main shaft alternative for a fully 3D-printed robot.
+
+Source:
+Manual Chapter 1, J4 main shaft note.
+
+Dimensions stated:
+1 inch outside diameter
+0.035 inch wall thickness
+116.3 mm required length
+
+McMaster-Carr part number:
+1968T17
+
+Specification status:
+The manual identifies a supplier part number for this alternative tube.
+Confirm the current manufacturer's material and alloy specification before using material properties.
+
+SOURCE-COLLECTION DECISION:
+
+No generic material datasheets will be assigned to the robot.
+A material datasheet may be collected and approved only when its grade,
+product identity, or supplier part number is tied to the AR4 source.
+
+PENDING:
+1. Identify the alloy and temper of the MK4 structural aluminum parts.
+2. Verify the material specification for McMaster-Carr 1968T17 tubing.
+3. Identify the brass bushing alloy, if material properties are required.
+4. Identify the phenolic pulley grade, if material properties are required.
+5. Identify exact PETG/PLA/ABS products only if printed-part material
+   properties are required by the simulation.
+
+STATUS:
+Manual material references reviewed.
+Exact material grades remain unspecified for most components.
+No unsupported material properties approved for ingestion.
