@@ -1,0 +1,200 @@
+import os
+import math
+import numpy as np
+import FreeCAD as App
+import Part
+import Mesh
+
+from twin_tools import dh, kdb
+
+ROOT = "/work"
+CAD = os.path.join(ROOT, "cad")
+KDB = os.path.join(ROOT, "kdb")
+
+os.makedirs(CAD, exist_ok=True)
+
+# Preserve the previous prototype before replacing any CAD outputs.
+backup = os.path.join(ROOT, "cad_backup_before_kdb_build")
+os.makedirs(backup, exist_ok=True)
+
+for name in ["ar4.FCStd"] + [
+    f"link-{i}.{ext}"
+    for i in range(1, 7)
+    for ext in ("FCStd", "stl")
+]:
+    src = os.path.join(CAD, name)
+    if os.path.isfile(src):
+        import shutil
+        shutil.copy2(src, os.path.join(backup, name))
+
+print("BACKUP:", backup, flush=True)
+
+# Activate this repository's kDB.
+kdb.use(KDB)
+
+# Read the authoritative DH rows and compute T00 through T06.
+rows = [dh.row(f"joints/j{i}.md") for i in range(1, 7)]
+frames = dh.frames(rows, [0.0] * 6)
+
+def fc_placement(T):
+    """Convert a kDB DH frame (metres) to a FreeCAD placement (mm)."""
+    M = np.array(T, dtype=float).copy()
+    M[:3, 3] *= 1000.0
+    matrix = App.Matrix(*M.reshape(-1).tolist())
+    return App.Placement(matrix)
+
+def quantity(page, name):
+    q = kdb.quantities(page).get(name)
+    if not isinstance(q, dict):
+        raise RuntimeError(f"Missing kDB quantity: {page}#{name}")
+    return q
+
+def add_sheet(doc, link_number):
+    """Create the validator-compatible kDB sheet."""
+    page = f"links/link-{link_number}.md"
+    names = [
+        "proxy_cylinder_radius",
+        "proxy_cylinder_length",
+        "proxy_housing_radius",
+        "proxy_joint_radius",
+    ]
+
+    sheet = doc.addObject("Spreadsheet::Sheet", "kDB")
+    sheet.Label = "kDB"
+
+    values = {}
+    for r, name in enumerate(names, start=1):
+        q = quantity(page, name)
+        value = float(q["value"])
+        unit = q["unit"]
+
+        sheet.set(f"A{r}", f"/{page}#{name}")
+        sheet.set(f"B{r}", str(value))
+        sheet.setAlias(f"B{r}", name)
+        sheet.set(f"C{r}", str(unit))
+        values[name] = value
+
+    doc.recompute()
+    return sheet, values
+
+def local_endpoints(T_previous, T_current):
+    """Previous and current DH origins expressed in the current link frame."""
+    relative = np.linalg.inv(T_current) @ T_previous
+    start = App.Vector(
+        float(relative[0, 3]) * 1000.0,
+        float(relative[1, 3]) * 1000.0,
+        float(relative[2, 3]) * 1000.0,
+    )
+    end = App.Vector(0, 0, 0)
+    return start, end
+
+def build_link(i):
+    page = f"links/link-{i}.md"
+    doc = App.newDocument(f"AR4_Link_{i}")
+
+    sheet, values = add_sheet(doc, i)
+
+    objects = []
+
+    # Cylinder from the preceding DH origin to this link's DH origin.
+    # A zero-length proxy is intentionally omitted.
+    length_mm = values["proxy_cylinder_length"]
+    if length_mm > 1e-8:
+        start, end = local_endpoints(frames[i - 1], frames[i])
+        axis = end.sub(start)
+        if axis.Length < 1e-8:
+            raise RuntimeError(
+                f"Link {i}: kDB cylinder length is nonzero but DH origins coincide"
+            )
+
+        cylinder = doc.addObject("Part::Cylinder", f"ProxyCylinder{i}")
+        cylinder.Label = f"Link {i} Proxy Cylinder"
+        cylinder.Radius = values["proxy_cylinder_radius"]
+        cylinder.Height = length_mm
+        cylinder.Placement = App.Placement(
+            start,
+            App.Rotation(App.Vector(0, 0, 1), axis),
+        )
+        cylinder.setExpression("Radius", "kDB.proxy_cylinder_radius")
+        cylinder.setExpression("Height", "kDB.proxy_cylinder_length")
+        objects.append(cylinder)
+
+    else:
+        # The zero-length DH links receive a housing sphere at their origin.
+        housing = doc.addObject("Part::Sphere", f"ProxyHousing{i}")
+        housing.Label = f"Link {i} Proxy Housing"
+        housing.Radius = values["proxy_housing_radius"]
+        housing.Placement = App.Placement()
+        housing.setExpression("Radius", "kDB.proxy_housing_radius")
+        objects.append(housing)
+
+    # Joint-end sphere at the current DH origin.
+    joint = doc.addObject("Part::Sphere", f"ProxyJoint{i}")
+    joint.Label = f"Link {i} Proxy Joint"
+    joint.Radius = values["proxy_joint_radius"]
+    joint.Placement = App.Placement()
+    joint.setExpression("Radius", "kDB.proxy_joint_radius")
+    objects.append(joint)
+
+    # One top-level compound gives the validator the complete link solid.
+    compound = doc.addObject("Part::Compound", "LinkSolid")
+    compound.Label = f"Link {i} Solid"
+    compound.Links = objects
+
+    doc.recompute()
+
+    if compound.Shape.isNull() or not compound.Shape.Solids:
+        raise RuntimeError(f"Link {i}: compound did not produce a solid")
+
+    fc_path = os.path.join(CAD, f"link-{i}.FCStd")
+    stl_path = os.path.join(CAD, f"link-{i}.stl")
+
+    doc.recompute()
+    doc.saveAs(fc_path)
+    Mesh.export([compound], stl_path)
+
+    volume = sum(s.Volume for s in compound.Shape.Solids)
+    print(
+        f"LINK {i}: length={length_mm:.6f} mm, "
+        f"solids={len(compound.Shape.Solids)}, "
+        f"volume={volume:.3f} mm^3",
+        flush=True,
+    )
+
+    App.closeDocument(doc.Name)
+
+# Build each independent, spreadsheet-driven link document.
+for i in range(1, 7):
+    build_link(i)
+
+# Build the master assembly using App::Links to the saved link documents.
+asm = App.newDocument("AR4_Assembly")
+asm_path = os.path.join(CAD, "ar4.FCStd")
+
+# Save first: FreeCAD requires a saved owner for cross-document links.
+asm.saveAs(asm_path)
+
+linked_docs = []
+for i in range(1, 7):
+    path = os.path.join(CAD, f"link-{i}.FCStd")
+    linked_doc = App.openDocument(path)
+    linked_docs.append(linked_doc)
+
+    link = asm.addObject("App::Link", f"Link{i}")
+    link.LinkedObject = linked_doc.getObject("LinkSolid")
+    link.Label = f"link-{i}"
+    link.Placement = fc_placement(frames[i])
+
+    print(
+        f"ASSEMBLY link-{i}: "
+        f"position=({link.Placement.Base.x:.3f}, "
+        f"{link.Placement.Base.y:.3f}, "
+        f"{link.Placement.Base.z:.3f}) mm",
+        flush=True,
+    )
+
+asm.recompute()
+asm.save()
+
+print("ASSEMBLY:", asm_path, flush=True)
+print("KDB-DRIVEN CAD BUILD COMPLETE", flush=True)
